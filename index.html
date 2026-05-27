@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stick War Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            background: linear-gradient(90deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #444;
+        }
+
+        .player-info, .enemy-info {
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .player-info {
+            text-align: left;
+        }
+
+        .enemy-info {
+            text-align: right;
+        }
+
+        .title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .stat {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .gold {
+            color: #ffd700;
+        }
+
+        .health {
+            color: #ff6b6b;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(180deg, #87ceeb 0%, #90ee90 100%);
+            border-bottom: 2px solid #444;
+        }
+
+        .game-ui {
+            background: #1a1a1a;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .button-cost {
+            display: block;
+            font-size: 12px;
+            margin-top: 3px;
+            opacity: 0.8;
+        }
+
+        .message {
+            background: #2d5a2d;
+            color: #90ee90;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 20px;
+            border-top: 1px solid #444;
+        }
+
+        .winner {
+            background: #5a2d2d;
+            color: #ff6b6b;
+        }
+
+        @media (max-width: 600px) {
+            .title {
+                font-size: 14px;
+            }
+
+            .player-info, .enemy-info {
+                font-size: 12px;
+            }
+
+            button {
+                padding: 10px 15px;
+                font-size: 12px;
+                min-width: 100px;
+            }
+
+            canvas {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="player-info">
+                <div class="stat gold">Oro: <span id="playerGold">500</span></div>
+                <div class="stat health">Vida: <span id="playerHealth">200</span>/200</div>
+            </div>
+            <div class="title">⚔️ STICK WAR ⚔️</div>
+            <div class="enemy-info">
+                <div class="stat gold">Oro: <span id="enemyGold">500</span></div>
+                <div class="stat health">Vida: <span id="enemyHealth">200</span>/200</div>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="game-ui">
+            <button id="swordsmanBtn" onclick="spawnSwordsman()">
+                🗡️ Swordsman
+                <span class="button-cost">Cost: 100</span>
+            </button>
+            <button id="archerBtn" onclick="spawnArcher()">
+                🏹 Archer
+                <span class="button-cost">Cost: 150</span>
+            </button>
+            <button id="mageBtn" onclick="spawnMage()">
+                🔮 Mage
+                <span class="button-cost">Cost: 200</span>
+            </button>
+        </div>
+
+        <div class="message" id="message">Juego iniciado - ¡Crea unidades!</div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/units.js"></script>
+    <script src="js/ai.js"></script>
+</body>
+</html>
